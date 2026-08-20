@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ''
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-test.sql
+
+  # Flyway is disabled in tests — a H2-compatible schema is bootstrapped by
+  # spring.sql.init instead, and Flyway's PostgreSQL-dialect DDL is not
+  # compatible with H2 even in PostgreSQL mode.
+  flyway:
+    enabled: false
